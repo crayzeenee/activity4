@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "johndoe",
+      "password": "12345",
+      "name": "John Doe",
+      "address": "Quezon City",
+      "contact": "09123456789"
+    },
+    {
+      "username": "franzene",
+      "password": "franzenelois123",
+      "name": "franzene",
+      "address": "Marikina City",
+      "contact": "0912 345 6789",
+      "id": 2
+    }
+  ]
+}

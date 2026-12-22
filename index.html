@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock API User Registration</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 450px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 22px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>User Registration Form</h2>
+
+    <form id="userForm">
+
+      <label>Username</label>
+      <input type="text" id="username" required>
+
+      <label>Password</label>
+      <input type="password" id="password" required>
+
+      <label>Name</label>
+      <input type="text" id="name" required>
+
+      <label>Address</label>
+      <input type="text" id="address" required>
+
+      <label>Contact Number</label>
+      <input type="tel" id="contact" required>
+
+      <button type="submit" id="saveButton">
+        Save Information
+      </button>
+
+    </form>
+
+    <p id="status"></p>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:3000/users";
+
+    const form = document.getElementById("userForm");
+    const statusMessage = document.getElementById("status");
+    const saveButton = document.getElementById("saveButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const userData = {
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value,
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        contact: document.getElementById("contact").value
+      };
+
+      try {
+        saveButton.disabled = true;
+        statusMessage.textContent = "Saving information...";
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(userData)
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to save user information.");
+        }
+
+        const result = await response.json();
+
+        statusMessage.textContent =
+          "User information saved successfully! ID: " + result.id;
+
+        statusMessage.style.color = "green";
+
+        console.log("Saved user:", result);
+
+        form.reset();
+
+      } catch (error) {
+        statusMessage.textContent =
+          "Error: " + error.message;
+
+        statusMessage.style.color = "red";
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
